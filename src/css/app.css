@@ -1,0 +1,77 @@
+/**
+ * Main Theme Stylesheet — Entry Point
+ *
+ * This file is the primary CSS entry point processed by Vite and PostCSS.
+ * Tailwind's JIT compiler scans the content paths in tailwind.config.js
+ * and generates only the utility classes used in your PHP/JS files.
+ *
+ * ─── STRUCTURE ───────────────────────────────────────────────────────────
+ *
+ * 1. @tailwind base        — Normalizes browser defaults (Preflight).
+ * 2. @tailwind components  — Register custom component classes (e.g., .btn).
+ * 3. @tailwind utilities   — All generated utility classes.
+ * 4. Custom CSS            — Your theme-specific overrides and component styles.
+ *
+ * @see https://tailwindcss.com/docs/functions-and-directives
+ */
+
+/* ── 1. Tailwind Base Layer (Preflight CSS Reset) ─────────────────────── */
+@tailwind base;
+
+/* ── 2. Tailwind Components Layer ─────────────────────────────────────── */
+@tailwind components;
+
+/**
+ * Custom Component Classes
+ *
+ * Use @apply to compose reusable components from Tailwind utilities.
+ * This avoids repeating long class strings in PHP templates.
+ *
+ * Example:
+ *   .btn-primary {
+ *       @apply inline-flex items-center px-6 py-3 font-heading font-semibold
+ *              rounded-lg bg-brand-primary text-white
+ *              transition-colors duration-200 hover:bg-blue-700 focus:outline-none;
+ *   }
+ */
+@layer components {
+  /* Add your reusable component styles here */
+}
+
+/* ── 3. Tailwind Utilities Layer ──────────────────────────────────────── */
+@tailwind utilities;
+
+/**
+ * Custom Utility Overrides
+ * Add theme-specific utilities that Tailwind doesn't provide by default.
+ */
+@layer utilities {
+  /* Add custom utilities here */
+}
+
+/* ── 4. Global Base Styles ────────────────────────────────────────────── */
+@layer base {
+  /**
+   * Root Variables
+   * Define CSS custom properties for runtime theming (e.g., dark mode toggles).
+   * These are consumed by Tailwind's JIT and also available in raw CSS.
+   */
+  :root {
+    --color-primary:   #1a56db;
+    --color-secondary: #7e3af2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body text-brand-neutral bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold leading-tight;
+  }
+}
